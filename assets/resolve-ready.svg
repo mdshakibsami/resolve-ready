@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="squircle-clip">
+      <rect x="8" y="8" width="112" height="112" rx="28" />
+    </clipPath>
+
+    <clipPath id="diag-left">
+      <polygon points="0,0 86.9,0 41.1,128 0,128" />
+    </clipPath>
+    <clipPath id="diag-right">
+      <polygon points="86.9,0 128,0 128,128 41.1,128" />
+    </clipPath>
+
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#242429" />
+      <stop offset="100%" stop-color="#121215" />
+    </linearGradient>
+
+    <linearGradient id="orange-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#b4390b" />
+    </linearGradient>
+
+    <linearGradient id="frame-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.08" />
+    </linearGradient>
+
+    <path id="petal" d="M64 62 C56.8 55.2 54.2 48.6 54.2 44 A9.8 9.8 0 0 1 73.8 44 C73.8 48.6 71.2 55.2 64 62 Z" />
+
+    <linearGradient id="petal-cyan" x1="20%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="45%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#e0f2fe" />
+    </linearGradient>
+
+    <linearGradient id="petal-warm" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#fff1f2" />
+      <stop offset="40%" stop-color="#f9a8d4" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+
+    <linearGradient id="petal-lime" x1="10%" y1="55%" x2="90%" y2="25%">
+      <stop offset="0%" stop-color="#a3e635" />
+      <stop offset="50%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#fef9c3" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#squircle-clip)">
+    <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg-grad)" />
+    <rect x="22" y="34.5" width="84" height="64" rx="14" fill="#000000" fill-opacity="0.38" />
+    <rect x="22" y="32" width="84" height="64" rx="14" fill="#27272a" />
+    <rect x="22" y="32" width="84" height="64" rx="14" fill="url(#orange-grad)" clip-path="url(#diag-right)" />
+    <rect x="22.5" y="32.5" width="83" height="63" rx="13.5" fill="none" stroke="url(#frame-sheen)" stroke-width="1" />
+
+    <g fill="#52525b" clip-path="url(#diag-left)">
+      <g transform="rotate(20 64 64)">
+        <use href="#petal" />
+        <use href="#petal" transform="rotate(120 64 64)" />
+        <use href="#petal" transform="rotate(240 64 64)" />
+      </g>
+    </g>
+
+    <g clip-path="url(#diag-right)">
+      <g transform="rotate(20 64 64)">
+        <use href="#petal" fill="url(#petal-cyan)" />
+        <use href="#petal" fill="url(#petal-warm)" transform="rotate(120 64 64)" />
+        <use href="#petal" fill="url(#petal-lime)" transform="rotate(240 64 64)" />
+      </g>
+    </g>
+
+    <line x1="79" y1="22.8" x2="49" y2="106.8" stroke="#000000" stroke-opacity="0.2" stroke-width="5.8" stroke-linecap="round" />
+    <line x1="79" y1="22" x2="49" y2="106" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+    <rect x="8.5" y="8.5" width="111" height="111" rx="27.5" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" />
+  </g>
+</svg>
