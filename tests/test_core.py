@@ -203,6 +203,34 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(_parse_rotation({}), 0)
         self.assertEqual(_parse_rotation({"tags": {"rotate": "bad"}}), 0)
 
+    def test_unreliable_vfr_rate_uses_packet_average(self) -> None:
+        data = {
+            "streams": [{
+                "index": 0,
+                "codec_type": "video",
+                "codec_name": "vp8",
+                "width": 1920,
+                "height": 1080,
+                "pix_fmt": "yuv420p",
+                "avg_frame_rate": "1000/33",
+                "r_frame_rate": "1000/1",
+            }],
+            "format": {
+                "duration": "143.171750",
+                "format_name": "matroska,webm",
+                "size": "20547807",
+                "bit_rate": "1148000",
+            },
+        }
+        proc = subprocess.CompletedProcess([], 0, stdout=json.dumps(data), stderr="")
+        with patch("resolve_ready.core.probe.subprocess.run", return_value=proc), \
+                patch("resolve_ready.core.probe._count_video_packets",
+                      return_value=1571) as count_packets:
+            info = probe("screencast.webm")
+
+        self.assertAlmostEqual(float(info.fps), 1571 / 143.17175, places=4)
+        count_packets.assert_called_once()
+
 
 class VerifyTests(unittest.TestCase):
     def test_verify_tolerates_vfr_average_fps_jitter(self) -> None:

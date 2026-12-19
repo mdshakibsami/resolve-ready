@@ -100,6 +100,28 @@ def _parse_rotation(video: dict) -> int:
         return 0
 
 
+def _count_video_packets(path: Path, stream_index: object) -> int:
+    """Count video packets for sources whose reported frame rates disagree."""
+    cmd = [
+        "ffprobe", "-v", "error", "-print_format", "json",
+        "-select_streams", str(stream_index),
+        "-count_packets",
+        "-show_entries", "stream=nb_read_packets",
+        str(path),
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired):
+        return 0
+    if proc.returncode != 0:
+        return 0
+    try:
+        streams = json.loads(proc.stdout).get("streams") or []
+        return int(streams[0].get("nb_read_packets") or 0)
+    except (json.JSONDecodeError, IndexError, TypeError, ValueError):
+        return 0
+
+
 def probe(path: str | Path) -> MediaInfo:
     """Read media information with ffprobe."""
     path = Path(path)
@@ -132,14 +154,28 @@ def probe(path: str | Path) -> MediaInfo:
 
     fmt = data.get("format", {})
     duration = float(video.get("duration") or fmt.get("duration") or 0)
-    rate = video.get("avg_frame_rate") or video.get("r_frame_rate") or "0/1"
+    avg_fps = _parse_rate(video.get("avg_frame_rate"))
+    r_fps = _parse_rate(video.get("r_frame_rate"))
+    fps = avg_fps or r_fps
+    # VFR recordings (such as GNOME Screencast WebM files) can report an
+    # unreliable avg_frame_rate. When it disagrees with r_frame_rate, derive
+    # the real average from the packet count and container duration instead.
+    rates_disagree = (
+        avg_fps and r_fps
+        and abs(float(r_fps) - float(avg_fps))
+        > max(0.01, 0.01 * float(avg_fps))
+    )
+    if duration > 0 and (not avg_fps or rates_disagree):
+        packets = _count_video_packets(path, video.get("index", 0))
+        if packets > 0:
+            fps = Fraction(packets, 1) / Fraction(str(duration))
 
     return MediaInfo(
         path=path,
         duration=duration,
         width=int(video.get("width") or 0),
         height=int(video.get("height") or 0),
-        fps=_parse_rate(rate),
+        fps=fps,
         vcodec=str(video.get("codec_name") or ""),
         vprofile=str(video.get("profile") or ""),
         pix_fmt=str(video.get("pix_fmt") or ""),

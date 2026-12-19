@@ -1,6 +1,6 @@
 """Resolve Ready - convert footage for DaVinci Resolve on Linux."""
 
-__version__ = "1.1.3"
+__version__ = "1.1.4"
 __app_id__ = "io.github.mdshakibsami.ResolveReady"
 
 # Set this to the real support page when one is available. The UI hides the

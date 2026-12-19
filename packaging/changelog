@@ -1,3 +1,10 @@
+resolve-ready (1.1.4) unstable; urgency=medium
+
+  * Derive the actual average frame rate from packet count when VFR metadata
+    reports inconsistent rates, fixing GNOME Screencast verification failures.
+
+ -- MD Shakib <126575973+mdshakibsami@users.noreply.github.com>  Sun, 20 Dec 2026 02:58:00 +0600
+
 resolve-ready (1.1.3) unstable; urgency=medium
 
   * Tolerate small average frame-rate shifts when verifying variable-frame-rate

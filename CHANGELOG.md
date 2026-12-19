@@ -4,6 +4,14 @@ All notable changes to Resolve Ready are documented here. The format is based
 on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.4] - 2026-12-20
+
+### Fixed
+
+- Derive the actual average frame rate from packet count when VFR metadata
+  reports inconsistent rates, fixing false verification failures for GNOME
+  Screencast WebM recordings.
+
 ## [1.1.3] - 2026-12-20
 
 ### Fixed
@@ -74,6 +82,7 @@ uses [Semantic Versioning](https://semver.org/).
 Earlier internal builds. They supported GTK 4.10+ only and are superseded by
 1.1.0.
 
+[1.1.4]: https://github.com/mdshakibsami/resolve-ready/releases/tag/v1.1.4
 [1.1.3]: https://github.com/mdshakibsami/resolve-ready/releases/tag/v1.1.3
 [1.1.2]: https://github.com/mdshakibsami/resolve-ready/releases/tag/v1.1.2
 [1.1.1]: https://github.com/mdshakibsami/resolve-ready/releases/tag/v1.1.1
