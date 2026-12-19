@@ -16,6 +16,14 @@ transcodes video to **DNxHR** or **ProRes**, converts audio to **24-bit PCM at
   </a>
 </p>
 
+## Demo
+
+<a href="assets/demo/ResolveReady-demo.mp4">
+  <img src="assets/demo/ResolveReady-demo-preview.gif" alt="Resolve Ready demo: preparing footage for DaVinci Resolve" width="800">
+</a>
+
+[Watch the full 1080p demo](assets/demo/ResolveReady-demo.mp4) (80 seconds, no audio).
+
 ## Supported systems
 
 | Package | Requirements | Tested on |
@@ -170,7 +178,8 @@ the AppImage's frame quality against its source before publishing.
 src/resolve_ready/       application, GTK UI, compatibility layer
 src/resolve_ready/core/  probing, presets, encoding, verification, settings
 assets/                  desktop entry, AppStream metadata, resolve-ready
-                         SVG and hicolor PNG icons, screenshot
+                         SVG and hicolor PNG icons, screenshot, demo video
+                         and author photo
 packaging/               .deb and AppImage build scripts and recipes
 tests/                   unittest suite
 ```
@@ -189,6 +198,17 @@ CPU-intensive and output files can be large. Always keep backups of important
 media, and test a short clip in Resolve before converting an entire project.
 Report security issues privately through
 [GitHub's private vulnerability reporting](https://github.com/mdshakibsami/resolve-ready/security/advisories/new).
+
+## Author
+
+<p align="left">
+  <a href="https://www.linkedin.com/in/mdshakibsami/">
+    <img src="assets/md-shakib.jpg" alt="MD Shakib" width="140">
+  </a>
+</p>
+
+**MD Shakib** is the creator and maintainer of Resolve Ready. Connect on
+[LinkedIn](https://www.linkedin.com/in/mdshakibsami/).
 
 ## License
 
