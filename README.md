@@ -8,8 +8,6 @@ Resolve Free on Linux cannot decode H.264, H.265 or AAC media. Resolve Ready
 transcodes video to **DNxHR** or **ProRes**, converts audio to **24-bit PCM at
 48 kHz**, writes a `.mov`, verifies the result, and keeps the source files safe.
 
-![Resolve Ready window](assets/screenshot.png)
-
 <p align="center">
   <a href="https://github.com/mdshakibsami/resolve-ready/releases/latest">
     <strong>Download the latest release</strong>
@@ -23,6 +21,8 @@ transcodes video to **DNxHR** or **ProRes**, converts audio to **24-bit PCM at
 </a>
 
 [Watch the full 1080p demo](assets/demo/ResolveReady-demo.mp4) (80 seconds, no audio).
+
+![Resolve Ready window](assets/screenshot.png)
 
 ## Supported systems
 
