@@ -46,8 +46,8 @@ Get both packages from the
 ### AppImage — recommended for most distributions
 
 ```bash
-chmod +x ResolveReady-1.1.2-x86_64.AppImage
-./ResolveReady-1.1.2-x86_64.AppImage
+chmod +x ResolveReady-1.1.3-x86_64.AppImage
+./ResolveReady-1.1.3-x86_64.AppImage
 ```
 
 The AppImage needs FUSE 2. On Debian 12 and Ubuntu 22.04 install it once with:
@@ -66,13 +66,13 @@ sudo apt install libfuse2t64
 If FUSE is unavailable (containers, locked-down systems), run it with:
 
 ```bash
-./ResolveReady-1.1.2-x86_64.AppImage --appimage-extract-and-run
+./ResolveReady-1.1.3-x86_64.AppImage --appimage-extract-and-run
 ```
 
 ### Debian / Ubuntu
 
 ```bash
-sudo apt install ./resolve-ready_1.1.2_all.deb
+sudo apt install ./resolve-ready_1.1.3_all.deb
 resolve-ready
 ```
 
@@ -120,7 +120,7 @@ PYTHONPATH=src python3 -m resolve_ready
 
 ```bash
 ./packaging/build_deb.sh
-sudo apt install ./dist/resolve-ready_1.1.2_all.deb
+sudo apt install ./dist/resolve-ready_1.1.3_all.deb
 ```
 
 ### Build the AppImage
@@ -130,8 +130,8 @@ packages the app in an Ubuntu 22.04 container:
 
 ```bash
 ./packaging/build_appimage.sh
-./packaging/verify_appimage.sh ./dist/ResolveReady-1.1.2-x86_64.AppImage
-./dist/ResolveReady-1.1.2-x86_64.AppImage
+./packaging/verify_appimage.sh ./dist/ResolveReady-1.1.3-x86_64.AppImage
+./dist/ResolveReady-1.1.3-x86_64.AppImage
 ```
 
 The verification step uses the AppImage's own bundled Python and FFmpeg to
@@ -157,7 +157,7 @@ make validate
 
 The suite generates small H.264/AAC clips and round-trips them through DNxHR and
 ProRes, including silent sources, rotated footage and a 44.1 kHz audio case.
-The current suite has 28 tests.
+The current suite has 29 tests.
 
 CI runs the suite and package validation on Ubuntu 22.04, 24.04 and Debian 12,
 13. Release builds are also exercised end-to-end with real 1280×720 H.264

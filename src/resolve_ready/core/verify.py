@@ -35,7 +35,12 @@ def verify_output(src: MediaInfo, dst: Path, preset: Preset) -> tuple[bool, str]
             f"resolution is {out.width}x{out.height}, "
             f"expected {expected_size[0]}x{expected_size[1]}",
         )
-    if abs(float(out.fps) - float(src.fps)) > 0.01:
+    # VFR sources (such as desktop screencasts) can shift their average frame
+    # rate slightly after timestamp resampling. Allow a 0.5% difference while
+    # still rejecting genuine frame-rate mismatches.
+    source_fps = float(src.fps)
+    fps_tolerance = max(0.01, abs(source_fps) * 0.005)
+    if abs(float(out.fps) - source_fps) > fps_tolerance:
         return False, f"frame rate is {out.fps}, expected {src.fps}"
     if out.pix_fmt != preset.pix_fmt:
         return False, f"pixel format is {out.pix_fmt}, expected {preset.pix_fmt}"

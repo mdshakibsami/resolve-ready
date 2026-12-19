@@ -8,8 +8,10 @@ import sys
 import tempfile
 import threading
 import unittest
+from dataclasses import replace
 from fractions import Fraction
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -200,6 +202,38 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(_parse_rotation({"tags": {"rotate": "90"}}), 90)
         self.assertEqual(_parse_rotation({}), 0)
         self.assertEqual(_parse_rotation({"tags": {"rotate": "bad"}}), 0)
+
+
+class VerifyTests(unittest.TestCase):
+    def test_verify_tolerates_vfr_average_fps_jitter(self) -> None:
+        src = MediaInfo(
+            path=Path("source.webm"), duration=143.187, width=1280, height=720,
+            fps=Fraction(1000, 91), vcodec="vp9", vprofile="", pix_fmt="yuv420p",
+            acodec="opus", sample_rate=48000, channels=2,
+            container="matroska,webm", size=1000, bit_rate=1,
+        )
+        out = replace(
+            src,
+            path=Path("output.mov"),
+            fps=Fraction(1571000, 143187),
+            vcodec="dnxhd",
+            vprofile="DNXHR SQ",
+            pix_fmt="yuv422p",
+            acodec="pcm_s24le",
+            container="mov",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            dst = Path(tmp) / "output.mov"
+            dst.write_bytes(b"\0" * 2048)
+
+            with patch("resolve_ready.core.verify.probe", return_value=out):
+                ok, message = verify_output(src, dst, get_preset("dnxhr_sq"))
+            self.assertTrue(ok, message)
+
+            bad = replace(out, fps=Fraction(30, 1))
+            with patch("resolve_ready.core.verify.probe", return_value=bad):
+                ok, _ = verify_output(src, dst, get_preset("dnxhr_sq"))
+            self.assertFalse(ok)
 
 
 class PresetTests(unittest.TestCase):
